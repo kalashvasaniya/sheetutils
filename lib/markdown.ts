@@ -44,6 +44,8 @@ function footer(locale: string, dict: Dict, page: string): string[] {
     `[${dict.ui.nav.allTools}](${abs(locale, "/tools")}) · [${dict.ui.nav.guides}](${abs(locale, "/guides")}) · [${dict.ui.nav.about}](${abs(locale, "/about")}) · [${dict.ui.nav.privacy}](${abs(locale, "/privacy")}) · [${dict.ui.nav.contact}](${abs(locale, "/contact")})`,
     ...(others.length ? ["", others.join(" · ")] : []),
     "",
+    `[${dict.ui.footer.source}](${site.github})`,
+    "",
   ];
 }
 
@@ -89,6 +91,7 @@ export function pageMarkdown(locale: string, page: string): string | null {
     const copy = page === "/about" ? pages.about : page === "/privacy" ? pages.privacy : pages.contact;
     out.push(`# ${plain(copy.h1)}`, "", copy.description, "");
     for (const [title, body] of copy.sections) out.push(`## ${title}`, "", fill(body, { email: site.email }), "");
+    if (page === "/about") out.push(`[${pages.about.sourceCta}](${site.github})`, "");
     return done();
   }
 

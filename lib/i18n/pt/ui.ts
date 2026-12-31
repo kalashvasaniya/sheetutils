@@ -335,9 +335,10 @@ export const ui: Ui = {
   },
   "footer": {
     "blurb": "Ferramentas gratuitas para planilhas. Seus arquivos são processados no navegador e nunca saem do seu computador.",
-    "license": "© {name}. Todos os direitos reservados. Sem cookies e sem rastreamento dos seus arquivos.",
+    "license": "© {name}. Código aberto sob a licença MIT. Sem cookies e sem rastreamento dos seus arquivos.",
     "tagline": "Feito para quem tem um problema pequeno e chato com uma planilha.",
     "site": "SheetUtils",
-    "languages": "Idiomas"
+    "languages": "Idiomas",
+    "source": "Código-fonte"
   }
 };

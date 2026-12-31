@@ -141,8 +141,13 @@ export const pages: Pages = {
       [
         "Tecnología",
         "Los archivos se analizan con las bibliotecas SheetJS y Papa Parse, y se comprimen con fflate. Los CSV grandes se gestionan indexando la posición de las filas en el disco y leyendo solo las partes necesarias. Así es como se pueden dividir, contar y ver archivos de varios gigabytes."
+      ],
+      [
+        "Código abierto",
+        "Todo el sitio es de código abierto con licencia MIT. Puedes leer exactamente qué ocurre con un archivo cuando lo sueltas, comprobar que no se sube nada, ejecutar tu propia copia, avisar de un error o enviar una mejora."
       ]
-    ]
+    ],
+    "sourceCta": "Ver en GitHub"
   },
   "privacy": {
     "title": "Privacidad - Tus archivos se quedan en tu dispositivo",

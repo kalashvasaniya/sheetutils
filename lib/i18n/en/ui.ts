@@ -336,10 +336,11 @@ export const ui = {
   },
   "footer": {
     "blurb": "Free spreadsheet tools. Your files are processed in your browser and never leave your computer.",
-    "license": "© {name}. All rights reserved. No cookies, no tracking of your files.",
+    "license": "© {name}. Open source under the MIT licence. No cookies, no tracking of your files.",
     "tagline": "Made for people with one small, annoying spreadsheet problem.",
     "site": "SheetUtils",
-    "languages": "Languages"
+    "languages": "Languages",
+    "source": "Source code"
   }
 };
 

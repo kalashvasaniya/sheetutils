@@ -53,7 +53,7 @@ async function page(url) {
       problems.push(`${url}: structured data is not valid JSON`);
     }
   }
-  if (/open.source|github\.com|MIT licen/i.test(html)) problems.push(`${url}: mentions open source or GitHub`);
+  if (!html.includes("github.com/kalashvasaniya/sheetutils")) problems.push(`${url}: no link to the source code`);
 
   if (title) titles.set(title, [...(titles.get(title) ?? []), url]);
   if (description) descriptions.set(description, [...(descriptions.get(description) ?? []), url]);

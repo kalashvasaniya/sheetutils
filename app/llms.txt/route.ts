@@ -11,7 +11,7 @@ export function GET() {
     "",
     `> ${pages.home.description}`,
     "",
-    "All tools are free to use. Files are processed locally in the visitor's browser with JavaScript and are never uploaded to a server. No account is required. A longer version with every FAQ is at /llms-full.txt. Every page is also available as Markdown: add .md to its URL (for example /csv-to-excel.md, or /index.md for the home page), or request it with Accept: text/markdown.",
+    "All tools are free to use and the site is open source (MIT). Files are processed locally in the visitor's browser with JavaScript and are never uploaded to a server. No account is required. A longer version with every FAQ is at /llms-full.txt. Every page is also available as Markdown: add .md to its URL (for example /csv-to-excel.md, or /index.md for the home page), or request it with Accept: text/markdown.",
     "",
     ...GROUPS.flatMap((group) => [
       `## ${ui.groups[group]}`,
@@ -28,6 +28,7 @@ export function GET() {
     `- [About](${site.url}/about): ${pages.about.description}`,
     `- [Privacy](${site.url}/privacy): ${pages.privacy.description}`,
     `- [Contact](${site.url}/contact): ${pages.contact.description}`,
+    `- [Source code](${site.github}): The site is open source under the MIT licence.`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });

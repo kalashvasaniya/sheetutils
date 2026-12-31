@@ -142,8 +142,13 @@ export const pages = {
       [
         "Technology",
         "Files are parsed with the SheetJS and Papa Parse libraries, and compressed with fflate. Large CSV files are handled by indexing row positions on disk and reading only the parts that are needed, which is how files of several gigabytes can be split, counted and viewed."
+      ],
+      [
+        "Open source",
+        "The whole site is open source under the MIT licence. You can read exactly what happens to a file when you drop it in, check that nothing is uploaded, run your own copy, report a bug or send an improvement."
       ]
-    ]
+    ],
+    "sourceCta": "View on GitHub"
   },
   "privacy": {
     "title": "Privacy - Your Files Stay on Your Device",

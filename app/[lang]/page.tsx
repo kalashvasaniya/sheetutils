@@ -138,6 +138,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         name: site.name,
         url: site.url,
         logo: `${site.url}/icon.svg`,
+        sameAs: [site.github],
         email: site.email,
         contactPoint: {
           "@type": "ContactPoint",

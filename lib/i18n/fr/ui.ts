@@ -335,9 +335,10 @@ export const ui: Ui = {
   },
   "footer": {
     "blurb": "Outils gratuits pour tableurs. Vos fichiers sont traités dans votre navigateur et ne quittent jamais votre ordinateur.",
-    "license": "© {name}. Tous droits réservés. Aucun cookie, aucun suivi de vos fichiers.",
+    "license": "© {name}. Code source ouvert sous licence MIT. Aucun cookie, aucun suivi de vos fichiers.",
     "tagline": "Conçu pour celles et ceux qui ont un petit problème de tableur agaçant.",
     "site": "SheetUtils",
-    "languages": "Langues"
+    "languages": "Langues",
+    "source": "Code source"
   }
 };

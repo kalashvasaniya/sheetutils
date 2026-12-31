@@ -83,6 +83,11 @@ export function Footer({ locale, dict }: { locale: string; dict: Dict }) {
                       </Link>
                     </li>
                   ))}
+                  <li className="pb-2.5">
+                    <a href={site.github} rel="noopener" className={item}>
+                      {ui.footer.source}
+                    </a>
+                  </li>
                 </ul>
               </nav>
             </div>

@@ -141,8 +141,13 @@ export const pages: Pages = {
       [
         "Technik",
         "Dateien werden mit den Bibliotheken SheetJS und Papa Parse gelesen und mit fflate komprimiert. Bei großen CSV-Dateien werden die Zeilenpositionen auf dem Datenträger indexiert und nur die benötigten Teile gelesen. So lassen sich Dateien mit mehreren Gigabyte aufteilen, zählen und ansehen."
+      ],
+      [
+        "Open Source",
+        "Die gesamte Website ist Open Source unter der MIT-Lizenz. Du kannst genau nachlesen, was mit einer Datei passiert, wenn du sie ablegst, prüfen, dass nichts hochgeladen wird, eine eigene Kopie betreiben, einen Fehler melden oder eine Verbesserung einreichen."
       ]
-    ]
+    ],
+    "sourceCta": "Auf GitHub ansehen"
   },
   "privacy": {
     "title": "Datenschutz - deine Dateien bleiben auf deinem Gerät",

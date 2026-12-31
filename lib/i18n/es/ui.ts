@@ -335,9 +335,10 @@ export const ui: Ui = {
   },
   "footer": {
     "blurb": "Herramientas gratuitas para hojas de cálculo. Tus archivos se procesan en tu navegador y nunca salen de tu equipo.",
-    "license": "© {name}. Todos los derechos reservados. Sin cookies ni seguimiento de tus archivos.",
+    "license": "© {name}. Código abierto con licencia MIT. Sin cookies ni seguimiento de tus archivos.",
     "tagline": "Hecho para quien tiene un problema pequeño y molesto con una hoja de cálculo.",
     "site": "SheetUtils",
-    "languages": "Idiomas"
+    "languages": "Idiomas",
+    "source": "Código fuente"
   }
 };

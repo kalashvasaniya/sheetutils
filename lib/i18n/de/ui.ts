@@ -335,9 +335,10 @@ export const ui: Ui = {
   },
   "footer": {
     "blurb": "Kostenlose Tabellen-Tools. Deine Dateien werden im Browser verarbeitet und verlassen deinen Computer nie.",
-    "license": "© {name}. Alle Rechte vorbehalten. Keine Cookies, kein Tracking deiner Dateien.",
+    "license": "© {name}. Open Source unter der MIT-Lizenz. Keine Cookies, kein Tracking deiner Dateien.",
     "tagline": "Gemacht für alle mit einem kleinen, lästigen Tabellenproblem.",
     "site": "SheetUtils",
-    "languages": "Sprachen"
+    "languages": "Sprachen",
+    "source": "Quellcode"
   }
 };

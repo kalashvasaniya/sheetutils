@@ -141,8 +141,13 @@ export const pages: Pages = {
       [
         "Tecnologia",
         "Os arquivos são lidos com as bibliotecas SheetJS e Papa Parse e compactados com fflate. Arquivos CSV grandes são tratados indexando a posição das linhas no disco e lendo só as partes necessárias, e é assim que arquivos de vários gigabytes podem ser divididos, contados e visualizados."
+      ],
+      [
+        "Código aberto",
+        "O site inteiro é de código aberto sob a licença MIT. Você pode ler exatamente o que acontece com um arquivo quando o solta aqui, conferir que nada é enviado, rodar sua própria cópia, relatar um erro ou enviar uma melhoria."
       ]
-    ]
+    ],
+    "sourceCta": "Ver no GitHub"
   },
   "privacy": {
     "title": "Privacidade - Seus arquivos ficam no seu dispositivo",

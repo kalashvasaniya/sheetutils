@@ -117,6 +117,7 @@ export default async function ToolPage({
         browserRequirements:
           "Requires a modern web browser with JavaScript enabled.",
         isAccessibleForFree: true,
+        license: "https://opensource.org/licenses/MIT",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         featureList: copy.points.map(([title]) => title),
         dateModified: site.updated,

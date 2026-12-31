@@ -1,6 +1,6 @@
 # SheetUtils
 
-Free spreadsheet tools that run entirely in the browser. Like iLovePDF, but for Excel and CSV files.
+Free, open-source spreadsheet tools that run entirely in the browser. Like iLovePDF, but for Excel and CSV files.
 
 **[sheetutils.com](https://www.sheetutils.com)**
 
@@ -67,6 +67,12 @@ npm run indexnow                                     # ask Bing and friends to r
 
 Built with Next.js, React and Tailwind CSS.
 
+## Contributing
+
+Bug reports, new tools and translation fixes are welcome. Open an issue or a pull request. Before sending one, run `npm test`, `npm run test:i18n` and `npx tsc --noEmit`.
+
 ## License
 
-Proprietary. All rights reserved. See [LICENSE](LICENSE).
+[MIT](LICENSE). Use it, fork it, run your own copy.
+
+Third-party libraries keep their own licences.
