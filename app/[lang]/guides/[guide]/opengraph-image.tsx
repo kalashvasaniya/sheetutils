@@ -1,13 +1,16 @@
 import { getGuide, GUIDES } from "@/lib/guides";
-import { getDict, LOCALES } from "@/lib/i18n";
+import { getDict } from "@/lib/i18n";
 import { ogContentType, ogImage, ogSize } from "@/lib/og";
 
 export const alt = "SheetUtils";
 export const size = ogSize;
 export const contentType = ogContentType;
 
+// Only one card is drawn at build time, to prove the route works. The rest
+// are drawn the first time each is requested and cached from then on, which
+// keeps deploys fast: drawing every card for every language took minutes.
 export function generateStaticParams() {
-  return LOCALES.flatMap((lang) => GUIDES.map((g) => ({ lang, guide: g.slug })));
+  return [{ lang: "en", guide: GUIDES[0].slug }];
 }
 
 export default async function Image({ params }: { params: Promise<{ lang: string; guide: string }> }) {
