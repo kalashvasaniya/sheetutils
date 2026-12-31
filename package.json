@@ -6,16 +6,25 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node scripts/test-lib.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:i18n": "node scripts/check-i18n.mjs es pt fr de",
+    "shots": "node scripts/shots.mjs",
+    "audit:site": "node scripts/audit.mjs"
   },
   "dependencies": {
+    "fflate": "^0.8.4",
     "next": "16.5.3",
+    "papaparse": "^5.7.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/papaparse": "^5.5.3",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
