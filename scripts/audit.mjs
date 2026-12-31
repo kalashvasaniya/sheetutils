@@ -145,6 +145,35 @@ for (const path of ["/definitely-not-a-page", "/nope.md", "/fr/nope"]) {
   if (body.length < 20 || !body.includes("llms.txt")) problems.push(`markdown 404 ${path}: body does not point anywhere useful`);
   agentChecks++;
 }
+// headers on the Markdown version, AI crawlers, and clients that accept neither format
+{
+  const res = await get(BASE + "/csv-to-excel", { headers: md });
+  if (!(Number(res.headers.get("x-markdown-tokens")) > 0)) problems.push("markdown: X-Markdown-Tokens missing or not a positive number");
+  if (!res.headers.get("x-aeo-version")) problems.push("markdown: X-AEO-Version missing");
+  if (!(res.headers.get("link") ?? "").includes(`<${ORIGIN}/csv-to-excel>; rel="canonical"`)) problems.push("markdown: no canonical Link to the HTML page");
+  if (/noindex/.test(res.headers.get("x-robots-tag") ?? "")) problems.push("markdown: still marked noindex");
+
+  for (const ua of ["Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)", "PerplexityBot/1.0"]) {
+    const bot = await get(BASE + "/csv-to-excel", { headers: { "user-agent": ua, accept: "*/*" } });
+    if (!(bot.headers.get("content-type") ?? "").startsWith("text/markdown")) problems.push(`AI crawler ${ua.slice(0, 30)}: got ${bot.headers.get("content-type")}`);
+  }
+  for (const ua of ["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "Mozilla/5.0 (compatible; bingbot/2.0)", "Mozilla/5.0 (Macintosh) Chrome/140 Safari/537.36", "facebookexternalhit/1.1"]) {
+    const page = await get(BASE + "/csv-to-excel", { headers: { "user-agent": ua, accept: "*/*" } });
+    if (!(page.headers.get("content-type") ?? "").startsWith("text/html")) problems.push(`${ua.slice(0, 40)}: expected HTML, got ${page.headers.get("content-type")}`);
+  }
+  const browser = await get(BASE + "/csv-to-excel", { headers: { "user-agent": "GPTBot", accept: "text/html,application/xhtml+xml" } });
+  if (!(browser.headers.get("content-type") ?? "").startsWith("text/html")) problems.push("an AI crawler that asks for HTML first should get HTML");
+
+  const neither = await get(BASE + "/csv-to-excel", { headers: { accept: "application/json" } });
+  if (neither.status !== 406) problems.push(`Accept: application/json returned ${neither.status}, expected 406`);
+  const rsc = await get(BASE + "/csv-to-excel", { headers: { accept: "text/x-component", rsc: "1" } });
+  // Next.js answers a bare data request in its own way; it only must not be refused.
+  if (rsc.status === 406) problems.push("a Next.js data request was refused with 406");
+  const card = await get(BASE + "/csv-to-excel/opengraph-image", { headers: { accept: "image/png" } });
+  if (card.status !== 200) problems.push(`social card with Accept: image/png returned ${card.status}`);
+  agentChecks += 11;
+}
+
 const robots = await (await get(BASE + "/robots.txt")).text();
 if (!/^Content-Signal: .*search=yes/m.test(robots)) problems.push("robots.txt: no Content-Signal line");
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) problems.push("robots.txt: sitemap line missing or wrong host");

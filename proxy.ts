@@ -13,17 +13,36 @@ import { PAGE_PATHS } from "./lib/routes";
 
 const OG = /\/opengraph-image$/;
 
-/** True when the client would rather have Markdown than HTML. */
-function wantsMarkdown(accept: string | null): boolean {
-  if (!accept) return false;
-  const types = accept.toLowerCase();
-  return types.includes("text/markdown") && !types.includes("text/html");
+// AI crawlers and assistants that read pages on a person's behalf. They get
+// the Markdown version by default: the same content without the page chrome.
+// Search engine crawlers (Googlebot, Bingbot) are deliberately not listed and
+// always receive the HTML page.
+const AI_AGENTS = /GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|PerplexityBot|Perplexity-User|CCBot/i;
+
+/** Which representation of a page this request should get. */
+function negotiate(request: NextRequest): "markdown" | "html" | "none" {
+  // Next.js fetches its own page data with these headers; never interfere.
+  if (request.headers.has("rsc") || request.headers.has("next-router-prefetch") || request.nextUrl.searchParams.has("_rsc")) {
+    return "html";
+  }
+  const accept = (request.headers.get("accept") ?? "").toLowerCase();
+  if (accept.includes("text/x-component")) return "html";
+  const agent = AI_AGENTS.test(request.headers.get("user-agent") ?? "");
+  if (!accept) return agent ? "markdown" : "html";
+  const markdown = accept.includes("text/markdown");
+  const html = accept.includes("text/html") || accept.includes("application/xhtml+xml");
+  const anything = accept.includes("*/*") || accept.includes("text/*");
+  if (markdown && !html) return "markdown";
+  if (agent && !accept.startsWith("text/html") && (anything || markdown)) return "markdown";
+  if (html || anything) return "html";
+  return "none";
 }
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const twin = pathname.endsWith(".md");
-  const markdown = twin || wantsMarkdown(request.headers.get("accept"));
+  const wanted = twin ? "markdown" : negotiate(request);
+  const markdown = wanted === "markdown";
   const clean = twin ? pathname.replace(/\/index\.md$/, "/").replace(/\.md$/, "") : pathname;
   const parts = clean.split("/").filter(Boolean);
   const first = parts[0] ?? "";
@@ -44,6 +63,14 @@ export function proxy(request: NextRequest) {
   const page = rest.replace(OG, "") || "/";
   const known = PAGE_PATHS.has(page);
   const url = request.nextUrl.clone();
+
+  // Pages exist as HTML and as Markdown. A client that accepts neither is told so.
+  if (wanted === "none" && !OG.test(rest)) {
+    return new NextResponse("Not Acceptable. This page is available as text/html or text/markdown.\n", {
+      status: 406,
+      headers: { "content-type": "text/plain; charset=utf-8", vary: "Accept" },
+    });
+  }
 
   if (markdown && !OG.test(rest)) {
     url.pathname = known ? `/md/${locale}${rest === "/" ? "" : rest}` : `/md/${locale}/404`;
