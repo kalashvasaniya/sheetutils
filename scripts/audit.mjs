@@ -174,6 +174,13 @@ for (const path of ["/definitely-not-a-page", "/nope.md", "/fr/nope"]) {
   agentChecks += 11;
 }
 
+for (const path of ["/about", "/contact", "/privacy"]) {
+  const text = (await (await get(BASE + path)).text()).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+  if (text.replace(/\s+/g, " ").length < 500) problems.push(`${path}: less than 500 characters of content`);
+}
+if (!(await (await get(BASE + "/contact")).text()).includes("mailto:")) problems.push("/contact: no email link");
+if (!/"contactPoint"/.test(await (await get(BASE + "/")).text())) problems.push("home page: Organization has no contactPoint");
+
 const robots = await (await get(BASE + "/robots.txt")).text();
 if (!/^Content-Signal: .*search=yes/m.test(robots)) problems.push("robots.txt: no Content-Signal line");
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) problems.push("robots.txt: sitemap line missing or wrong host");

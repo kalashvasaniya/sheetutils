@@ -41,7 +41,7 @@ function footer(locale: string, dict: Dict, page: string): string[] {
     "",
     `${site.name}: ${dict.ui.footer.blurb}`,
     "",
-    `[${dict.ui.nav.allTools}](${abs(locale, "/tools")}) · [${dict.ui.nav.guides}](${abs(locale, "/guides")}) · [${dict.ui.nav.about}](${abs(locale, "/about")}) · [${dict.ui.nav.privacy}](${abs(locale, "/privacy")})`,
+    `[${dict.ui.nav.allTools}](${abs(locale, "/tools")}) · [${dict.ui.nav.guides}](${abs(locale, "/guides")}) · [${dict.ui.nav.about}](${abs(locale, "/about")}) · [${dict.ui.nav.privacy}](${abs(locale, "/privacy")}) · [${dict.ui.nav.contact}](${abs(locale, "/contact")})`,
     ...(others.length ? ["", others.join(" · ")] : []),
     "",
   ];
@@ -85,10 +85,10 @@ export function pageMarkdown(locale: string, page: string): string | null {
     return done();
   }
 
-  if (page === "/about" || page === "/privacy") {
-    const copy = page === "/about" ? pages.about : pages.privacy;
+  if (page === "/about" || page === "/privacy" || page === "/contact") {
+    const copy = page === "/about" ? pages.about : page === "/privacy" ? pages.privacy : pages.contact;
     out.push(`# ${plain(copy.h1)}`, "", copy.description, "");
-    for (const [title, body] of copy.sections) out.push(`## ${title}`, "", body, "");
+    for (const [title, body] of copy.sections) out.push(`## ${title}`, "", fill(body, { email: site.email }), "");
     return done();
   }
 

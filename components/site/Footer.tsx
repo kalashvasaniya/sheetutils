@@ -36,6 +36,7 @@ export function Footer({ locale, dict }: { locale: string; dict: Dict }) {
     ["/tools", ui.nav.allTools],
     ["/guides", ui.nav.guides],
     ["/about", ui.nav.about],
+                      ["/contact", ui.nav.contact],
     ["/privacy", ui.nav.privacy],
   ] as const;
 

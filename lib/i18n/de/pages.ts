@@ -177,5 +177,32 @@ export const pages: Pages = {
       "in keiner Tabelle."
     ],
     "text": "Der Link ist vielleicht veraltet oder falsch geschrieben. Alle Tools findest du unten."
+  },
+  "contact": {
+    "title": "Kontakt zu SheetUtils",
+    "description": "Schreib an SheetUtils: Melde einen Fehler, schlag ein Tool vor oder frag, wie deine Dateien behandelt werden. Jede Nachricht wird von einem Menschen gelesen.",
+    "h1": [
+      "Nimm Kontakt auf",
+      "mit SheetUtils."
+    ],
+    "cta": "Schreib uns",
+    "sections": [
+      [
+        "E-Mail",
+        "Am schnellsten erreichst du uns per E-Mail unter {email}. Fehlermeldungen, Ideen für neue Tools, Korrekturen an einer Anleitung und Fragen zur Website sind willkommen. Jede Nachricht wird von einem Menschen gelesen."
+      ],
+      [
+        "Ein Problem melden",
+        "Schreib uns, welches Tool du benutzt hast, welchen Browser, welche Art von Datei (CSV oder Excel und ungefähr wie groß) und was passiert ist im Vergleich zu dem, was du erwartet hast. Bitte hänge keine vertraulichen Dateien an. Ein kleines erfundenes Beispiel, das dasselbe Problem zeigt, hilft mehr und schützt deine Daten."
+      ],
+      [
+        "Ein Tool vorschlagen",
+        "Viele Tools hier sind aus einem Wunsch entstanden. Wenn es eine Tabellenaufgabe gibt, die du immer wieder erledigst, beschreib die Datei, mit der du anfängst, und die Datei, die am Ende herauskommen soll. Dann sehen wir, ob das hierher passt."
+      ],
+      [
+        "Fragen zum Datenschutz",
+        "Dateien, die du in SheetUtils öffnest, werden in deinem Browser verarbeitet und nie an uns gesendet. Wir können deshalb keine Datei für dich nachschlagen, wiederherstellen oder löschen. Wie die Website mit Daten umgeht, steht auf der Datenschutzseite. Schreib uns, wenn dort etwas unklar ist."
+      ]
+    ]
   }
 };

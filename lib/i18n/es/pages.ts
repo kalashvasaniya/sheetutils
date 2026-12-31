@@ -177,5 +177,32 @@ export const pages: Pages = {
       "en esta hoja."
     ],
     "text": "Puede que el enlace sea antiguo o esté mal escrito. Abajo tienes todas las herramientas."
+  },
+  "contact": {
+    "title": "Contacto con SheetUtils",
+    "description": "Ponte en contacto con SheetUtils: informa de un error, propón una herramienta o pregunta cómo se tratan tus archivos. Una persona lee cada mensaje.",
+    "h1": [
+      "Ponte en contacto",
+      "con SheetUtils."
+    ],
+    "cta": "Escríbenos",
+    "sections": [
+      [
+        "Correo electrónico",
+        "La forma más rápida de contactarnos es por correo en {email}. Agradecemos los avisos de errores, las ideas para nuevas herramientas, las correcciones de una guía y las preguntas sobre el sitio. Una persona lee cada mensaje."
+      ],
+      [
+        "Informar de un problema",
+        "Cuéntanos qué herramienta estabas usando, tu navegador, el tipo de archivo (CSV o Excel y su tamaño aproximado) y qué ocurrió frente a lo que esperabas. No adjuntes archivos confidenciales. Un ejemplo pequeño e inventado que reproduzca el mismo problema es más útil y mantiene tus datos en privado."
+      ],
+      [
+        "Proponer una herramienta",
+        "Muchas de las herramientas nacieron de una petición. Si hay una tarea con hojas de cálculo que repites una y otra vez, describe el archivo del que partes y el archivo que quieres obtener, y veremos si encaja."
+      ],
+      [
+        "Preguntas sobre privacidad",
+        "Los archivos que abres en SheetUtils se procesan en tu navegador y nunca se nos envían, así que no podemos consultar, recuperar ni borrar un archivo por ti. Para saber cómo trata los datos el sitio, consulta la página de privacidad o escríbenos si algo no queda claro."
+      ]
+    ]
   }
 };

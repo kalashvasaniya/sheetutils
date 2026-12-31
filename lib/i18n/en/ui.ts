@@ -11,7 +11,8 @@ export const ui = {
     "menu": "Menu",
     "home": "Home",
     "skip": "Skip to content",
-    "language": "Language"
+    "language": "Language",
+    "contact": "Contact"
   },
   "groups": {
     "combine": "Combine & split",

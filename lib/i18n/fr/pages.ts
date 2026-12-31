@@ -177,5 +177,32 @@ export const pages: Pages = {
       "dans aucune feuille."
     ],
     "text": "Le lien est peut-être ancien ou mal saisi. Tous les outils sont listés ci-dessous."
+  },
+  "contact": {
+    "title": "Contacter SheetUtils",
+    "description": "Contactez SheetUtils : signalez un bug, proposez un outil ou demandez comment vos fichiers sont traités. Chaque message est lu par une personne.",
+    "h1": [
+      "Entrez en contact",
+      "avec SheetUtils."
+    ],
+    "cta": "Écrivez-nous",
+    "sections": [
+      [
+        "E-mail",
+        "Le moyen le plus rapide de nous joindre est l'e-mail, à l'adresse {email}. Les signalements de bugs, les idées de nouveaux outils, les corrections d'un guide et les questions sur le site sont les bienvenus. Chaque message est lu par une personne."
+      ],
+      [
+        "Signaler un problème",
+        "Indiquez l'outil que vous utilisiez, votre navigateur, le type de fichier (CSV ou Excel, et sa taille approximative) et ce qui s'est passé par rapport à ce que vous attendiez. Ne joignez pas de fichiers confidentiels. Un petit exemple inventé qui reproduit le même problème est plus utile et préserve vos données."
+      ],
+      [
+        "Proposer un outil",
+        "Beaucoup d'outils du site sont nés d'une demande. Si une corvée de tableur revient sans cesse, décrivez le fichier de départ et le fichier que vous voulez obtenir, et nous verrons si elle a sa place ici."
+      ],
+      [
+        "Questions sur la confidentialité",
+        "Les fichiers que vous ouvrez dans SheetUtils sont traités dans votre navigateur et ne nous sont jamais envoyés : nous ne pouvons donc ni consulter, ni récupérer, ni supprimer un fichier à votre place. Pour savoir comment le site traite les données, consultez la page de confidentialité ou écrivez-nous si un point n'est pas clair."
+      ]
+    ]
   }
 };

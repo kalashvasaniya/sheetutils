@@ -178,5 +178,32 @@ export const pages = {
       "not in this sheet."
     ],
     "text": "The link may be old or mistyped. Every tool is listed below."
+  },
+  "contact": {
+    "title": "Contact SheetUtils",
+    "description": "Get in touch with SheetUtils: report a bug, suggest a tool or ask how your files are handled. Every message is read by a person.",
+    "h1": [
+      "Get in touch",
+      "with SheetUtils."
+    ],
+    "cta": "Email us",
+    "sections": [
+      [
+        "Email",
+        "The quickest way to reach us is by email at {email}. Bug reports, ideas for new tools, corrections to a guide and questions about the site are all welcome. Every message is read by a person."
+      ],
+      [
+        "Reporting a problem",
+        "Tell us which tool you were using, your browser, the kind of file (CSV or Excel, and roughly how large) and what happened compared with what you expected. Please do not attach confidential files. A small made-up example that shows the same problem is more useful and keeps your data private."
+      ],
+      [
+        "Suggesting a tool",
+        "Many of the tools here started as a request. If there is a spreadsheet chore you do again and again, describe the file you start with and the file you want to end up with, and we will see whether it fits."
+      ],
+      [
+        "Privacy questions",
+        "Files you open in SheetUtils are processed in your browser and are never sent to us, so we cannot look up, recover or delete a file on your behalf. For how the site handles data, see the privacy page, or write to us if something there is unclear."
+      ]
+    ]
   }
 };

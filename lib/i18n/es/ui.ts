@@ -10,7 +10,8 @@ export const ui: Ui = {
     "menu": "Menú",
     "home": "Inicio",
     "skip": "Saltar al contenido",
-    "language": "Idioma"
+    "language": "Idioma",
+    "contact": "Contacto"
   },
   "groups": {
     "combine": "Unir y dividir",

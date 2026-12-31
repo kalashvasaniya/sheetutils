@@ -27,6 +27,7 @@ export function GET() {
     "",
     `- [About](${site.url}/about): ${pages.about.description}`,
     `- [Privacy](${site.url}/privacy): ${pages.privacy.description}`,
+    `- [Contact](${site.url}/contact): ${pages.contact.description}`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
