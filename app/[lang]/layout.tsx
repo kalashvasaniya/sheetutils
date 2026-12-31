@@ -12,9 +12,11 @@ const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin", "latin-ext"],
 });
+// Used only for small labels, so it is not worth a preload on every page.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 const outfit = Outfit({
   variable: "--font-outfit",

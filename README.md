@@ -58,6 +58,13 @@ npm run test:e2e   # all tools, end to end
 npm run shots      # screenshots at phone, tablet and desktop sizes, plus an overflow check
 ```
 
+After a deploy:
+
+```bash
+BASE=https://www.sheetutils.com npm run audit:site   # every sitemap URL, link, social card and agent endpoint
+npm run indexnow                                     # ask Bing and friends to recrawl
+```
+
 Built with Next.js, React and Tailwind CSS.
 
 ## License
