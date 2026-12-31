@@ -5,7 +5,7 @@
 //   node scripts/audit.mjs
 
 const BASE = process.env.BASE ?? "http://localhost:4317";
-const ORIGIN = "https://sheetutils.com";
+const ORIGIN = "https://www.sheetutils.com";
 const local = (url) => url.replace(ORIGIN, BASE);
 const get = (url, init) => fetch(url, { redirect: "manual", ...init });
 
@@ -29,7 +29,7 @@ async function page(url) {
   const description = pick(/<meta name="description" content="([^"]*)"/);
   const canonical = pick(/<link rel="canonical" href="([^"]*)"/);
   const ogImage = pick(/<meta property="og:image" content="([^"]*)"/);
-  const lang = pick(/<html lang="([^"]*)"/);
+  const lang = pick(/<html[^>]*\slang="([^"]*)"/); // hosts may add their own attributes first
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
 
   if (!title) problems.push(`${url}: no title`);
@@ -113,7 +113,46 @@ for (const h of ["x-content-type-options", "referrer-policy", "strict-transport-
   if (!head.headers.get(h)) problems.push(`missing header ${h}`);
 }
 
-console.log(`${checked} pages, ${paths.length} internal links, ${cards.length} social cards checked`);
+// --- Markdown for agents: content negotiation, .md twins, and Markdown 404s
+const md = { accept: "text/markdown" };
+const notes = new Set();
+let agentChecks = 0;
+for (const path of ["/", "/csv-to-excel", "/guides/excel-row-limit", "/tools", "/es", "/de/sort-csv"]) {
+  const viaAccept = await get(BASE + path, { headers: md });
+  const type = viaAccept.headers.get("content-type") ?? "";
+  const body = await viaAccept.text();
+  if (viaAccept.status !== 200 || !type.startsWith("text/markdown")) problems.push(`markdown ${path}: ${viaAccept.status} ${type}`);
+  if (!/(^|,\s*)accept(\s*,|$)/i.test(viaAccept.headers.get("vary") ?? "")) problems.push(`markdown ${path}: Vary does not include Accept`);
+  if (!body.startsWith("# ") || body.length < 400 || /<[a-z]+[ >]/.test(body.slice(0, 300))) problems.push(`markdown ${path}: body is not Markdown`);
+
+  const twinPath = path === "/" ? "/index.md" : path === "/es" ? "/es/index.md" : `${path}.md`;
+  const twin = await get(BASE + twinPath);
+  if (twin.status !== 200 || !(twin.headers.get("content-type") ?? "").startsWith("text/markdown")) problems.push(`twin ${twinPath}: ${twin.status}`);
+  if ((await twin.text()) !== body) problems.push(`twin ${twinPath}: differs from the negotiated version`);
+
+  const html = await get(BASE + path, { headers: { accept: "text/html" } });
+  if (!(html.headers.get("content-type") ?? "").startsWith("text/html")) problems.push(`html ${path}: not HTML by default`);
+  // Next.js sets its own Vary on HTML pages and drops ours when run with
+  // `next start`, so this is reported as a note rather than a failure.
+  if (!/(^|,\s*)accept(\s*,|$)/i.test(html.headers.get("vary") ?? "")) notes.add("HTML responses do not send Vary: Accept");
+  if (!/rel="alternate"; type="text\/markdown"/.test(html.headers.get("link") ?? "")) problems.push(`html ${path}: no Link header to the Markdown twin`);
+  agentChecks += 3;
+}
+for (const path of ["/definitely-not-a-page", "/nope.md", "/fr/nope"]) {
+  const res = await get(BASE + path, { headers: md });
+  const body = await res.text();
+  if (res.status !== 404 || !(res.headers.get("content-type") ?? "").startsWith("text/markdown")) problems.push(`markdown 404 ${path}: ${res.status} ${res.headers.get("content-type")}`);
+  if (body.length < 20 || !body.includes("llms.txt")) problems.push(`markdown 404 ${path}: body does not point anywhere useful`);
+  agentChecks++;
+}
+const robots = await (await get(BASE + "/robots.txt")).text();
+if (!/^Content-Signal: .*search=yes/m.test(robots)) problems.push("robots.txt: no Content-Signal line");
+if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) problems.push("robots.txt: sitemap line missing or wrong host");
+const direct = await get(BASE + "/md/en/tools");
+if (direct.status !== 404) problems.push(`/md/... is reachable directly (${direct.status})`);
+
+console.log(`${checked} pages, ${paths.length} internal links, ${cards.length} social cards, ${agentChecks} agent checks`);
 console.log(`${problems.length} problems`);
+for (const n of notes) console.log(`  note ${n}`);
 for (const p of problems.slice(0, 60)) console.log(`  PROBLEM ${p}`);
 process.exit(problems.length ? 1 : 0);

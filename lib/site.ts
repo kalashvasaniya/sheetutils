@@ -1,7 +1,7 @@
 export const site = {
   name: "SheetUtils",
   domain: "sheetutils.com",
-  url: "https://sheetutils.com",
+  url: "https://www.sheetutils.com",
   tagline: "Free spreadsheet tools that run in your browser",
   description:
     "Free tools for Excel and CSV files. Merge, split, clean, compare, convert and open huge spreadsheets in your browser. No sign-up, no upload.",

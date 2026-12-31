@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          // HTML and Markdown versions of a page share a URL, so caches must key on Accept.
+          { key: "Vary", value: "Accept" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

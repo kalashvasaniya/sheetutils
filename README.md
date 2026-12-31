@@ -2,7 +2,7 @@
 
 Free spreadsheet tools that run entirely in the browser. Like iLovePDF, but for Excel and CSV files.
 
-**[sheetutils.com](https://sheetutils.com)**
+**[sheetutils.com](https://www.sheetutils.com)**
 
 Drop in a file, get the fixed file back. No sign-up and no upload: every file is processed on the visitor's own device, so the data never leaves their computer.
 

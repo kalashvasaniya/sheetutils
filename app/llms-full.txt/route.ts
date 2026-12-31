@@ -1,20 +1,8 @@
 import { GUIDES } from "@/lib/guides";
-import { getDict, type Block } from "@/lib/i18n";
+import { getDict } from "@/lib/i18n";
+import { blockMarkdown as block } from "@/lib/markdown";
 import { site } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
-
-function block(b: Block): string {
-  if ("h2" in b) return `### ${b.h2}`;
-  if ("h3" in b) return `#### ${b.h3}`;
-  if ("tip" in b) return `> ${b.tip}`;
-  if ("figure" in b) return `_${b.caption}_`;
-  if ("p" in b) return b.p;
-  if ("ul" in b) return b.ul.map((x) => `- ${x}`).join("\n");
-  if ("ol" in b) return b.ol.map((x, i) => `${i + 1}. ${x}`).join("\n");
-  if ("code" in b) return "```\n" + b.code + "\n```";
-  const line = (r: string[]) => `| ${r.join(" | ")} |`;
-  return [line(b.table.head), line(b.table.head.map(() => "---")), ...b.table.rows.map(line)].join("\n");
-}
 
 // The full text of every tool page and guide in one Markdown document.
 export function GET() {

@@ -11,7 +11,7 @@ export function GET() {
     "",
     `> ${pages.home.description}`,
     "",
-    "All tools are free to use. Files are processed locally in the visitor's browser with JavaScript and are never uploaded to a server. No account is required. A longer version with every FAQ is at /llms-full.txt.",
+    "All tools are free to use. Files are processed locally in the visitor's browser with JavaScript and are never uploaded to a server. No account is required. A longer version with every FAQ is at /llms-full.txt. Every page is also available as Markdown: add .md to its URL (for example /csv-to-excel.md, or /index.md for the home page), or request it with Accept: text/markdown.",
     "",
     ...GROUPS.flatMap((group) => [
       `## ${ui.groups[group]}`,

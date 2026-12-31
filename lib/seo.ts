@@ -15,7 +15,12 @@ export function alternates(locale: string, page = "/"): Metadata["alternates"] {
     for (const l of LOCALES) languages[LOCALE_META[l].html] = abs(l, page);
     languages["x-default"] = abs(DEFAULT_LOCALE, page);
   }
-  return { canonical: abs(locale, page), languages: LOCALES.length > 1 ? languages : undefined };
+  return {
+    canonical: abs(locale, page),
+    languages: LOCALES.length > 1 ? languages : undefined,
+    // The Markdown twin of the page, for agents that prefer it.
+    types: { "text/markdown": page === "/" ? `${abs(locale)}/index.md` : `${abs(locale, page)}.md` },
+  };
 }
 
 export function pageMeta(locale: string, page: string, title: string, description: string, absoluteTitle = false): Metadata {

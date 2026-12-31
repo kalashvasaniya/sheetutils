@@ -138,6 +138,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         name: site.name,
         url: site.url,
         logo: `${site.url}/icon.svg`,
+        description: home.description,
+        knowsAbout: ["CSV files", "Excel spreadsheets", "CSV to Excel conversion", "merging CSV files", "removing duplicate rows", "comparing spreadsheets"],
       },
       {
         "@type": "WebSite",
