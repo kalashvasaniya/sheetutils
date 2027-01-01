@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import { I18nProvider } from "@/components/i18n";
 import { Footer } from "@/components/site/Footer";
 import { Nav } from "@/components/site/Nav";
@@ -79,6 +80,7 @@ export default async function RootLayout({
           </main>
           <Footer locale={lang} dict={dict} />
         </I18nProvider>
+        <Analytics />
       </body>
     </html>
   );
