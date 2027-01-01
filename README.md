@@ -2,7 +2,11 @@
 
 Free, open-source spreadsheet tools that run entirely in the browser. Like iLovePDF, but for Excel and CSV files.
 
-**[sheetutils.com](https://www.sheetutils.com)**
+**[www.sheetutils.com](https://www.sheetutils.com)** · [All tools](https://www.sheetutils.com/tools) · [Guides](https://www.sheetutils.com/guides)
+
+[![SheetUtils: free CSV and Excel tools that run in your browser](https://www.sheetutils.com/en/opengraph-image)](https://www.sheetutils.com)
+
+[![MIT licence](https://img.shields.io/badge/licence-MIT-6e7447)](LICENSE)
 
 Drop in a file, get the fixed file back. No sign-up and no upload: every file is processed on the visitor's own device, so the data never leaves their computer.
 

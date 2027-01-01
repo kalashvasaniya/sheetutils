@@ -13,5 +13,5 @@ export const site = {
   indexNowKey: "926b409536d6e324186fa094d53599ed",
   // Bump when page content changes so the sitemap reports an honest lastmod.
   published: "2026-12-31",
-  updated: "2026-12-31",
+  updated: "2027-01-02",
 } as const;
