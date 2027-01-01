@@ -168,7 +168,7 @@ export const pages = {
       ],
       [
         "What the server sees",
-        "Like any website, the hosting provider that delivers these pages receives standard request information such as your IP address, browser type and the page requested. This is used to serve the site and keep it secure. It contains nothing about the files you process."
+        "Like any website, the hosting provider that delivers these pages receives standard request information such as your IP address, browser type and the page requested. This is used to serve the site and keep it secure. It contains nothing about the files you process. We also count page views with Vercel Web Analytics, which uses no cookies and does not identify or follow individual visitors. It records which page was opened, never what you do with a file."
       ],
       [
         "Verify it yourself",

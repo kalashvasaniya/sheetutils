@@ -167,7 +167,7 @@ export const pages: Pages = {
       ],
       [
         "Was der Server sieht",
-        "Wie bei jeder Website erhält der Hosting-Anbieter, der diese Seiten ausliefert, die üblichen Anfragedaten wie deine IP-Adresse, den Browsertyp und die angeforderte Seite. Sie dienen dazu, die Website auszuliefern und abzusichern. Über die Dateien, die du verarbeitest, enthalten sie nichts."
+        "Wie bei jeder Website erhält der Hosting-Anbieter, der diese Seiten ausliefert, die üblichen Anfragedaten wie deine IP-Adresse, den Browsertyp und die angeforderte Seite. Sie dienen dazu, die Website auszuliefern und abzusichern. Über die Dateien, die du verarbeitest, enthalten sie nichts. Außerdem zählen wir Seitenaufrufe mit Vercel Web Analytics. Das kommt ohne Cookies aus und erkennt oder verfolgt keine einzelnen Besucher. Erfasst wird, welche Seite geöffnet wurde, nie, was du mit einer Datei machst."
       ],
       [
         "Prüf es selbst nach",

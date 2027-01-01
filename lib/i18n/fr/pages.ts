@@ -167,7 +167,7 @@ export const pages: Pages = {
       ],
       [
         "Ce que voit le serveur",
-        "Comme pour tout site web, l'hébergeur qui délivre ces pages reçoit les informations habituelles d'une requête, telles que votre adresse IP, le type de navigateur et la page demandée. Elles servent à afficher le site et à le protéger. Elles ne contiennent rien sur les fichiers que vous traitez."
+        "Comme pour tout site web, l'hébergeur qui délivre ces pages reçoit les informations habituelles d'une requête, telles que votre adresse IP, le type de navigateur et la page demandée. Elles servent à afficher le site et à le protéger. Elles ne contiennent rien sur les fichiers que vous traitez. Nous comptons aussi les pages vues avec Vercel Web Analytics, qui n'utilise aucun cookie et n'identifie ni ne suit les visiteurs. Il enregistre la page ouverte, jamais ce que vous faites d'un fichier."
       ],
       [
         "Vérifiez par vous-même",

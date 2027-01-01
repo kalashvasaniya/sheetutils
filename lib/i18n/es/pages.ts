@@ -167,7 +167,7 @@ export const pages: Pages = {
       ],
       [
         "Qué ve el servidor",
-        "Como en cualquier sitio web, el proveedor de alojamiento que sirve estas páginas recibe la información habitual de cada petición, como tu dirección IP, el tipo de navegador y la página solicitada. Se usa para servir el sitio y mantenerlo seguro. No contiene nada sobre los archivos que procesas."
+        "Como en cualquier sitio web, el proveedor de alojamiento que sirve estas páginas recibe la información habitual de cada petición, como tu dirección IP, el tipo de navegador y la página solicitada. Se usa para servir el sitio y mantenerlo seguro. No contiene nada sobre los archivos que procesas. También contamos las visitas a las páginas con Vercel Web Analytics, que no usa cookies y no identifica ni sigue a cada visitante. Registra qué página se abrió, nunca lo que haces con un archivo."
       ],
       [
         "Compruébalo tú mismo",
