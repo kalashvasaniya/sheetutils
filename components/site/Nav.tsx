@@ -9,7 +9,7 @@ import {
   type Group,
 } from "@/lib/tools";
 import { Flag } from "./Flag";
-import { ArrowRight, Logo } from "./icons";
+import { ArrowRight, GitHub, Logo } from "./icons";
 import { KindGlyph, TONE } from "./KindGlyph";
 
 const Chevron = () => (
@@ -129,6 +129,27 @@ export function Nav({ locale, dict }: { locale: string; dict: Dict }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <a
+            href={site.github}
+            rel="noopener"
+            aria-label={`Star ${site.name} on GitHub`}
+            title={ui.footer.source}
+            className="group/star btn btn-line btn-sm hidden h-10 gap-2 px-3 min-[360px]:inline-flex"
+          >
+            <GitHub />
+            <span className="hidden font-semibold xl:inline">Star</span>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              aria-hidden
+              className="hidden fill-butter stroke-ink/60 transition-transform duration-300 group-hover/star:rotate-[72deg] group-hover/star:scale-125 xl:block"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            >
+              <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8L12 3Z" />
+            </svg>
+          </a>
           {LOCALES.length > 1 && (
             <details className="relative hidden sm:block">
               <summary
@@ -227,6 +248,11 @@ export function Nav({ locale, dict }: { locale: string; dict: Dict }) {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <a href={site.github} rel="noopener" className="flex items-center gap-2 py-2">
+                      <GitHub width={16} height={16} /> GitHub
+                    </a>
+                  </li>
                 </ul>
                 {LOCALES.length > 1 && (
                   <ul className="mt-3 flex flex-wrap gap-2 border-t border-line pt-4 text-sm">

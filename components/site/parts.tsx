@@ -47,7 +47,7 @@ export function ToolCard({
       >
         <KindGlyph kind={tool.kind} className="h-9 text-ink" />
       </span>
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         <span className="block font-semibold">{copy.name}</span>
         <span className="line-clamp-2 text-sm leading-5 text-mute">
           {copy.description}
