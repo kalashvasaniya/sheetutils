@@ -64,8 +64,10 @@ export function proxy(request: NextRequest) {
   const known = PAGE_PATHS.has(page);
   const url = request.nextUrl.clone();
 
-  // Pages exist as HTML and as Markdown. A client that accepts neither is told so.
-  if (wanted === "none" && !OG.test(rest)) {
+  // Pages exist as HTML and as Markdown. A client that accepts neither is told
+  // so. Addresses that are not pages fall through to a plain 404 instead, so a
+  // probe for something like /.well-known/api-catalog learns it does not exist.
+  if (wanted === "none" && known && !OG.test(rest)) {
     return new NextResponse("Not Acceptable. This page is available as text/html or text/markdown.\n", {
       status: 406,
       headers: { "content-type": "text/plain; charset=utf-8", vary: "Accept" },
@@ -74,7 +76,12 @@ export function proxy(request: NextRequest) {
 
   if (markdown && !OG.test(rest)) {
     url.pathname = known ? `/md/${locale}${rest === "/" ? "" : rest}` : `/md/${locale}/404`;
-    return NextResponse.rewrite(url);
+    const response = NextResponse.rewrite(url);
+    // A .md twin is a second address for the same content, so search engines
+    // are asked not to list it. Markdown served at the page's own address (to
+    // an AI crawler, or on request) is left indexable: that address is the page.
+    if (twin) response.headers.set("X-Robots-Tag", "noindex, follow");
+    return response;
   }
 
   if (known) {

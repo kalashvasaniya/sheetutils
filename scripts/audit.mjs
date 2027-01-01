@@ -151,7 +151,13 @@ for (const path of ["/definitely-not-a-page", "/nope.md", "/fr/nope"]) {
   if (!(Number(res.headers.get("x-markdown-tokens")) > 0)) problems.push("markdown: X-Markdown-Tokens missing or not a positive number");
   if (!res.headers.get("x-aeo-version")) problems.push("markdown: X-AEO-Version missing");
   if (!(res.headers.get("link") ?? "").includes(`<${ORIGIN}/csv-to-excel>; rel="canonical"`)) problems.push("markdown: no canonical Link to the HTML page");
-  if (/noindex/.test(res.headers.get("x-robots-tag") ?? "")) problems.push("markdown: still marked noindex");
+  if (/noindex/.test(res.headers.get("x-robots-tag") ?? "")) problems.push("markdown at the page's own address is marked noindex");
+  for (const twin of ["/csv-to-excel.md", "/index.md", "/es/csv-to-excel.md"]) {
+    const t = await get(BASE + twin);
+    if (!/noindex/.test(t.headers.get("x-robots-tag") ?? "")) problems.push(`${twin}: the .md twin is not marked noindex`);
+  }
+  const probe = await get(BASE + "/.well-known/api-catalog", { headers: { accept: "application/linkset+json" } });
+  if (probe.status !== 404) problems.push(`/.well-known/api-catalog returned ${probe.status}, expected 404`);
 
   for (const ua of ["Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)", "PerplexityBot/1.0"]) {
     const bot = await get(BASE + "/csv-to-excel", { headers: { "user-agent": ua, accept: "*/*" } });
@@ -171,7 +177,7 @@ for (const path of ["/definitely-not-a-page", "/nope.md", "/fr/nope"]) {
   if (rsc.status === 406) problems.push("a Next.js data request was refused with 406");
   const card = await get(BASE + "/csv-to-excel/opengraph-image", { headers: { accept: "image/png" } });
   if (card.status !== 200) problems.push(`social card with Accept: image/png returned ${card.status}`);
-  agentChecks += 11;
+  agentChecks += 15;
 }
 
 for (const path of ["/about", "/contact", "/privacy"]) {
